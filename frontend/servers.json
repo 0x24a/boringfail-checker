@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "name": "hkg-01",
+      "ok_url": "https://hkg-01.boringcheck.24a.fun:8443/",
+      "boringfail_url": "https://hkg-01.boringcheck.24a.fun:8444/"
+    }
+  ]
+}

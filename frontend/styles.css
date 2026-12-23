@@ -1,0 +1,144 @@
+html {
+  font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 30rem) {
+  html { font-size: 18px; }
+}
+
+body {
+  margin: 2rem 0 5rem;
+  color: #333;
+}
+
+@media (min-width: 30rem) {
+  body { margin-top: 5rem; }
+}
+
+.container {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+a {
+  color: #0074d9;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem -0.1rem;
+  line-height: 1;
+  color: #111;
+}
+
+h2 a,
+h3 a {
+  color: inherit;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 30rem) {
+  h1 { font-size: 2.5rem; margin-bottom: 3rem; }
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+p,
+ul,
+ol,
+table,
+pre,
+blockquote {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+hr {
+  border: none;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid #ccc;
+}
+
+table {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ccc;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f5f5f5;
+  font-weight: bold;
+}
+
+pre,
+code {
+  font-family: Menlo, Consolas, monospace;
+  background-color: #eee;
+}
+
+pre {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+code {
+  padding: 0.1rem 0.25rem;
+  font-size: 0.85em;
+  word-break: break-all;
+}
+
+pre > code {
+  padding: 0;
+}
+
+.good { color: #090; }
+.bad { color: #c00; }
+.pending { color: #999; }
+
+small {
+  color: #808080;
+}
+
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.6rem;
+}

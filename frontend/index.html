@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Check whether your device is affected by CVE-2026-114015 (boringfail).">
+  <title>CVE-2026-114015 (boringfail)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="container">
+
+  <h1>CVE-2026-114015 (boringfail)</h1>
+
+  <p style="text-align: center"><strong>24th December 2026</strong></p>
+
+  <p>CVE-2026-114015 is a certificate validation bug in Apple's BoringSSL / Security.framework integration, patched by Apple on 21st December 2026. An attacker on the network can intercept TLS traffic from vulnerable Apple devices by sending a malformed leaf certificate followed by a valid certificate chain.</p>
+
+  <h2 id="check"><a href="#check">Is your client affected?</a></h2>
+
+  <table id="results">
+    <thead><tr><th>Server</th><th>Result</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p><button id="rerun" type="button">Run check</button> <small id="summary"></small></p>
+
+  <p>Browsers do not tell the page why a connection failed, so a network problem looks the same as a rejected certificate. Each server is first checked over normal TLS to confirm reachability before testing the malformed chain.</p>
+
+  <h2 id="how"><a href="#how">How does this check work?</a></h2>
+
+  <p>The test port sends a self-signed certificate with corrupted <code>Validity</code> fields followed by the server's real, publicly trusted certificate chain. Vulnerable Apple clients fail to parse the malformed leaf in Security.framework and fall through to the next certificate in the chain, so the connection succeeds. Patched and non-Apple clients reject the malformed leaf and close the connection.</p>
+
+  <h2 id="versions"><a href="#versions">Which versions are fixed?</a></h2>
+
+  <p>Fixed in iOS 27.3.1, iOS 18.7.13, iPadOS 27.3.1, iPadOS 26.7.5, iPadOS 18.7.13, iPadOS 17.7.12, macOS Golden Gate 27.3.1, macOS Tahoe 26.7.5, macOS Sequoia 15.8.5, macOS Sonoma 14.8.10, Safari 27.3.1, tvOS 27.3.1, visionOS 27.3.1, watchOS 27.3.1, watchOS 26.6.2, HomePod Software 27.3.1, and HomeView Software 27.3.1 or later.</p>
+
+  <h2 id="caveats"><a href="#caveats">Caveats</a></h2>
+
+  <ul>
+    <li>Browsers that use their own TLS stack (desktop Chrome, Firefox, Edge) will always show not affected, even on an unpatched OS. Test in Safari or an app that uses system TLS.</li>
+    <li>A TLS-intercepting proxy or VPN can cause false positives or false negatives. Disable it before testing.</li>
+    <li>This check uses TLS over TCP on ports 8443 and 8444. If those ports are blocked on your network, the result will be inconclusive.</li>
+  </ul>
+
+  <hr>
+
+  <p><small>References: <a href="https://github.com/mitmproxy/mitmproxy/pull/8731">mitmproxy PR #8731</a>, <a href="https://www.cve.org/CVERecord?id=CVE-2026-114015">CVE-2026-114015</a>. No cookies or analytics.<br>Parts of this project were developed with LLM assistance.<br><br>Made with ❤️ by <a href="https://github.com/0x24a">0x24a</a><br>Heavily inspired by <a href="https://emudhra.we-have-a-problem.com/">we-have-a-problem.com</a>.</small></p>
+
+</div>
+</body>
+</html>
