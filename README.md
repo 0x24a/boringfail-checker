@@ -64,6 +64,8 @@ cd backend && cargo test
 
 ## Note
 
+The implementation is based on [mitmproxy PR #8731](https://github.com/mitmproxy/mitmproxy/pull/8731).
+
 Parts of this project were developed with LLM assistance.
 
 Made with ❤️ by 0x24a
